@@ -123,6 +123,17 @@ struct Index {
   private polling:boolean=false
   private loadedSlot:number=-1
   private lastDevice:string=''
+  // PixelMaps own native memory. Release them after the state replacement so
+  // the current render pass never observes a disposed image.
+  private releaseLater(px:image.PixelMap|undefined):void {
+    if(!px)return
+    setTimeout(()=>{px.release().catch(()=>{})},0)
+  }
+  private releasePreviews():void {
+    const old=this.previews
+    this.previews=new Map<number,image.PixelMap>()
+    old.forEach((px:image.PixelMap)=>this.releaseLater(px))
+  }
   private makeBle():BadgeBle {
     const listener:BadgeListener={
     onBinding:(id:string,name:string)=>{
@@ -133,7 +144,7 @@ struct Index {
     onDevices:(devices:BadgeDevice[])=>{this.devices=devices.slice()},
     onState:(ready:boolean,msg:string)=>{
       this.connected=ready;this.bleInfo=msg
-      if(!ready){this.status=undefined;this.previews=new Map<number,image.PixelMap>();this.metadata=new Map<number,PictureMeta>();this.editSlot=0;this.syncMessage='';this.syncGeneration++;this.loadedSlot=-1;this.order=[];this.passphrase='';this.wifiPage=false}
+      if(!ready){this.status=undefined;this.releasePreviews();this.metadata=new Map<number,PictureMeta>();this.editSlot=0;this.syncMessage='';this.syncGeneration++;this.loadedSlot=-1;this.order=[];this.passphrase='';this.wifiPage=false}
     },
     onStatus:(status:BadgeStatus)=>{this.status=status},
     onProgress:(done:number,total:number)=>{
@@ -388,7 +399,12 @@ struct Index {
       const source=image.createImageSource(bytes.buffer as ArrayBuffer)
       try {
         const px=await source.createPixelMap()
+        const old=this.generated
+        const oldCrop=this.cropImage
         this.generated=px
+        this.cropImage=undefined
+        this.releaseLater(old)
+        if(oldCrop && oldCrop!==old)this.releaseLater(oldCrop)
         this.feedback='已生成，点击下方按钮调整构图。'
       } finally { await source.release() }
     } catch {
@@ -753,8 +769,10 @@ struct Index {
     return this.order.filter((n:number)=>used.includes(n)).concat(used.filter((n:number)=>!this.order.includes(n)))
   }
   invalidatePreview(n:number):void {
+    const old=this.previews.get(n)
     const copy=new Map<number,image.PixelMap>(this.previews)
     copy.delete(n);this.previews=copy
+    if(old)this.releaseLater(old)
     const entries=new Map<number,PictureMeta>(this.metadata)
     entries.delete(n);this.metadata=entries
   }
@@ -764,8 +782,10 @@ struct Index {
     entries.set(m.slot,m);this.metadata=entries
   }
   putPreview(n:number,px:image.PixelMap):void {
+    const old=this.previews.get(n)
     const copy=new Map<number,image.PixelMap>(this.previews)
     copy.set(n,px);this.previews=copy
+    if(old && old!==px)this.releaseLater(old)
   }
   async rememberUpload(slot:number,id:number,crc:string,frame:ArrayBuffer):Promise<void>{
     if(!this.status?.metadata || !crc)return
@@ -782,8 +802,10 @@ struct Index {
         rgba[j]=(c>>11)*255/31;rgba[j+1]=((c>>5)&63)*255/63;rgba[j+2]=(c&31)*255/31;rgba[j+3]=255
       }
       const px=await image.createPixelMap(rgba.buffer as ArrayBuffer,{size:{width:466,height:466},srcPixelFormat:image.PixelMapFormat.RGBA_8888,pixelFormat:image.PixelMapFormat.RGBA_8888})
-      if(token===this.syncGeneration)this.putPreview(slot,px)
+      const keep=token===this.syncGeneration
+      if(keep)this.putPreview(slot,px)
       await this.cache().save(device,m,px)
+      if(!keep)this.releaseLater(px)
     }catch{this.note('图片已发送，预览可稍后重新同步')}
   }
   async readOriginal():Promise<void>{
