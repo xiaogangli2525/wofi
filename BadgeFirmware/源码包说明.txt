@@ -1,0 +1,10 @@
+2026-12-17 | Waveshare ESP32-S3-Touch-AMOLED-1.75C · 466×466
+工程目录：muse-esp32s3-ml307c-engineering-20261208-r3/esp32。保留外层 portable、xplat、protocols 的相对路径。
+本机开发使用 ESP-IDF 6.1。先激活自己的 IDF 环境，联网恢复 dependencies.lock 对应依赖。
+不含工具链、managed_components、编译目录、设备数据、Wi-Fi 凭据和签名私钥。
+自行配置工程需要的 SDK token 等本地参数（复制 config/sdkconfig.local.example 为 config/sdkconfig.local）。
+构建需要 esp32/dev_signing_key.pem，请使用自己的签名密钥，或新建开发密钥：
+(cd muse-esp32s3-ml307c-engineering-20261208-r3/esp32 && espsecure.py generate_signing_key --version 2 dev_signing_key.pem)
+新密钥与原设备 OTA 信任链不等价，请勿直接用于已有设备 OTA。
+从本说明所在目录运行 bash build-mac.sh。构建脚本已适配外部 IDF，默认只编译，不烧录。
+包含原工程说明及第三方许可，当前实现以源码为准。

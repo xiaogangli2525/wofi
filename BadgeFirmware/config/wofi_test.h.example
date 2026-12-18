@@ -1,0 +1,5 @@
+#pragma once
+// Trusted demo LAN only. Any local Badge Cast sender can replace the image.
+#define WOFI_TEST_CAST_AUTO_ACCEPT 1
+#define WOFI_TEST_CAST_CONTINUOUS 1
+#define WOFI_TEST_SECONDS 3600

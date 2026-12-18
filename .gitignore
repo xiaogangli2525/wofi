@@ -1,0 +1,7 @@
+/WoFi-Demo.html
+/BadgeFirmware/config/sdkconfig.local
+/BadgeFirmware/out/
+**/dev_signing_key.pem
+**/build-mac/
+**/__pycache__/
+**/node_modules/

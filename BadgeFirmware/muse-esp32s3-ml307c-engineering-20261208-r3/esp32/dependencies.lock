@@ -1,0 +1,284 @@
+dependencies:
+  espressif/button:
+    dependencies: []
+    source:
+      path: managed_components/espressif__button
+      type: local
+    version: 4.2.3
+  espressif/cjson:
+    dependencies: []
+    source:
+      path: managed_components/espressif__cjson
+      type: local
+    version: 1.7.19~2
+  espressif/cmake_utilities:
+    dependencies: []
+    source:
+      path: managed_components/espressif__cmake_utilities
+      type: local
+    version: 0.5.3
+  espressif/dl_fft:
+    dependencies: []
+    source:
+      path: managed_components/espressif__dl_fft
+      type: local
+    version: 0.8.0
+  espressif/esp-dl:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp-dl
+      type: local
+    version: 3.3.16
+  espressif/esp-dsp:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp-dsp
+      type: local
+    version: 1.8.0
+  espressif/esp-sr:
+    component_hash: 4e94fb1fd2d47ac1127f16db25b229dc7ccff4f3f211e599692d624f4d0bfcf6
+    dependencies:
+    - name: espressif/cjson
+      registry_url: https://components.espressif.com
+      require: private
+      version: ^1.7.19
+    - name: espressif/dl_fft
+      registry_url: https://components.espressif.com
+      require: private
+      version: '>=0.6.0'
+    - name: espressif/esp-dl
+      registry_url: https://components.espressif.com
+      require: private
+      version: '>=3.3.10'
+    - name: espressif/esp-dsp
+      registry_url: https://components.espressif.com
+      require: private
+      version: 1.8.0
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 2.5.2
+  espressif/esp_audio_codec:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_audio_codec
+      type: local
+    version: 2.5.0
+  espressif/esp_audio_effects:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_audio_effects
+      type: local
+    version: 1.3.0~1
+  espressif/esp_codec_dev:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_codec_dev
+      type: local
+    version: 1.5.11
+  espressif/esp_io_expander:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_io_expander
+      type: local
+    version: 1.2.1
+  espressif/esp_lcd_co5300:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lcd_co5300
+      type: local
+    version: 2.2.0
+  espressif/esp_lcd_panel_io_additions:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lcd_panel_io_additions
+      type: local
+    version: 1.0.1~1
+  espressif/esp_lcd_st7796:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lcd_st7796
+      type: local
+    version: 1.5.0
+  espressif/esp_lcd_touch:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lcd_touch
+      type: local
+    version: 1.2.1
+  espressif/esp_lv_decoder:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lv_decoder
+      type: local
+    version: 0.5.1
+  espressif/esp_lv_fs:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lv_fs
+      type: local
+    version: 1.0.1
+  espressif/esp_lvgl_adapter:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_lvgl_adapter
+      type: local
+    version: 0.6.4
+  espressif/esp_mmap_assets:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_mmap_assets
+      type: local
+    version: 2.0.1
+  espressif/esp_new_jpeg:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_new_jpeg
+      type: local
+    version: 1.0.2
+  espressif/esp_websocket_client:
+    dependencies: []
+    source:
+      path: managed_components/espressif__esp_websocket_client
+      type: local
+    version: 1.2.3
+  espressif/freetype:
+    dependencies: []
+    source:
+      path: managed_components/espressif__freetype
+      type: local
+    version: 2.15.0
+  espressif/gmf_fft:
+    dependencies: []
+    source:
+      path: managed_components/espressif__gmf_fft
+      type: local
+    version: 1.0.0
+  espressif/knob:
+    dependencies: []
+    source:
+      path: managed_components/espressif__knob
+      type: local
+    version: 1.1.0
+  espressif/led_strip:
+    dependencies: []
+    source:
+      path: managed_components/espressif__led_strip
+      type: local
+    version: 3.0.3
+  espressif/libpng:
+    dependencies: []
+    source:
+      path: managed_components/espressif__libpng
+      type: local
+    version: 1.6.59~1
+  espressif/qoi:
+    dependencies: []
+    source:
+      path: managed_components/espressif__qoi
+      type: local
+    version: 0.20260529.0
+  espressif/usb:
+    dependencies: []
+    source:
+      path: managed_components/espressif__usb
+      type: local
+    version: 1.6.1
+  espressif/zlib:
+    dependencies: []
+    source:
+      path: managed_components/espressif__zlib
+      type: local
+    version: 1.4.0
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+  lvgl/lvgl:
+    dependencies: []
+    source:
+      path: managed_components/lvgl__lvgl
+      type: local
+    version: 9.5.0
+  waveshare/esp32_s3_touch_amoled_1_75c:
+    component_hash: e8d9f8fcb9a5987c15f5a7a21c6b248e7d37b101de3ff9dd1b637b8ef562e654
+    dependencies:
+    - name: espressif/esp_codec_dev
+      registry_url: https://components.espressif.com
+      require: public
+      version: ~1.5
+    - name: espressif/esp_lcd_co5300
+      registry_url: https://components.espressif.com
+      require: private
+      version: '*'
+    - name: espressif/esp_lcd_panel_io_additions
+      registry_url: https://components.espressif.com
+      require: private
+      version: ^1
+    - name: espressif/esp_lvgl_adapter
+      registry_url: https://components.espressif.com
+      require: public
+      version: '>=0.8.0'
+    - name: idf
+      require: private
+      version: '>=5.5.5'
+    - name: lvgl/lvgl
+      registry_url: https://components.espressif.com
+      require: private
+      version: '>=8,<10'
+    - name: espressif/usb
+      registry_url: https://components.espressif.com
+      require: public
+      rules:
+      - if: idf_version >=6.0
+      version: ^1.0.0
+    - name: waveshare/esp_lcd_touch_cst9217
+      registry_url: https://components.espressif.com
+      require: private
+      version: '*'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32s3
+    version: 3.0.1
+  waveshare/esp_lcd_touch_cst9217:
+    dependencies: []
+    source:
+      path: managed_components/waveshare__esp_lcd_touch_cst9217
+      type: local
+    version: 2.0.0
+direct_dependencies:
+- espressif/button
+- espressif/cjson
+- espressif/cmake_utilities
+- espressif/dl_fft
+- espressif/esp-sr
+- espressif/esp_audio_codec
+- espressif/esp_audio_effects
+- espressif/esp_codec_dev
+- espressif/esp_io_expander
+- espressif/esp_lcd_st7796
+- espressif/esp_lcd_touch
+- espressif/esp_lv_decoder
+- espressif/esp_lv_fs
+- espressif/esp_lvgl_adapter
+- espressif/esp_mmap_assets
+- espressif/esp_new_jpeg
+- espressif/esp_websocket_client
+- espressif/freetype
+- espressif/gmf_fft
+- espressif/knob
+- espressif/led_strip
+- espressif/libpng
+- espressif/qoi
+- espressif/zlib
+- idf
+- lvgl/lvgl
+- waveshare/esp32_s3_touch_amoled_1_75c
+manifest_hash: 71060ca66614ea5306637f95e468b7f493ff44d5435cd5035d2948975eb71486
+target: esp32s3
+version: 3.0.0

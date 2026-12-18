@@ -1,0 +1,4 @@
+2026-12-17 | 碰个头 · 鸿蒙原生 ArkTS / ArkUI
+用 DevEco Studio 打开本目录，同步依赖并在 Project Structure → Signing Configs 配置个人签名后构建 entry。
+未打包证书、密钥、构建缓存、手机相册及应用私有数据。生图服务密钥需在 App 内配置。
+使用不同签名无法直接覆盖已安装版本，请不要为测试卸载有本地作品的应用。
